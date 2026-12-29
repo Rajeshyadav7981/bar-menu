@@ -1,0 +1,2654 @@
+{
+ "codes": [
+  {
+   "code": "OK",
+   "name": "OK",
+   "hint": "Good to go",
+   "color": "emerald"
+  },
+  {
+   "code": "N",
+   "name": "Need",
+   "hint": "Missing on the line",
+   "color": "amber"
+  },
+  {
+   "code": "BU",
+   "name": "Back-up needed",
+   "hint": "Running low",
+   "color": "amber"
+  },
+  {
+   "code": "X",
+   "name": "Thrown out",
+   "hint": "Discarded",
+   "color": "red"
+  },
+  {
+   "code": "P",
+   "name": "Portion device",
+   "hint": "Wrong or missing utensil",
+   "color": "amber"
+  },
+  {
+   "code": "F",
+   "name": "Flavor profile",
+   "hint": "Taste or look is off",
+   "color": "amber"
+  }
+ ],
+ "tags": [
+  {
+   "name": "Fix now",
+   "color": "red"
+  },
+  {
+   "name": "Follow up",
+   "color": "amber"
+  },
+  {
+   "name": "Reorder",
+   "color": "sky"
+  },
+  {
+   "name": "Retrain",
+   "color": "violet"
+  },
+  {
+   "name": "Resolved",
+   "color": "emerald"
+  }
+ ],
+ "stations": [
+  {
+   "name": "Outside Expo",
+   "items": [
+    {
+     "name": "Steak Knives",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean, no water spots, not broken.",
+     "image": null
+    },
+    {
+     "name": "4 oz Ramekins",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean, dry free of debris",
+     "image": null
+    },
+    {
+     "name": "2 oz Ramekins",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean, dry free of debris",
+     "image": null
+    },
+    {
+     "name": "Bev Naps",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and dry",
+     "image": null
+    },
+    {
+     "name": "B&B Plates",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Frill Picks",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and dry, red- R ,yellow-MR, green-M, blue- W.",
+     "image": null
+    },
+    {
+     "name": "HRC Flag",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and Dry , red.",
+     "image": null
+    },
+    {
+     "name": "Allergen flag",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and Dry , purple.",
+     "image": null
+    },
+    {
+     "name": "Messi pick",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and Dry,",
+     "image": null
+    },
+    {
+     "name": "Bamboo picks",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and Dry.",
+     "image": null
+    },
+    {
+     "name": "Fajita wood underliners -what about the skillets?",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and dry, no splits, or cracks",
+     "image": null
+    },
+    {
+     "name": "fajitha bags",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean and Dry.",
+     "image": null
+    },
+    {
+     "name": "Sanitation Buckets or Bottle",
+     "temp": "Room Temp",
+     "shelf_life": "Bucket 2 hrs",
+     "utensil": "as needed",
+     "quality": "Sanitation buckets solution changed every 2 hours, Sanitation Spray available",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "EXPO INSIDE/Dessert",
+   "items": [
+    {
+     "name": "Vanilla Ice Cream",
+     "temp": "10°F/-12,2°C",
+     "shelf_life": "7 Days",
+     "utensil": "#10 Zeroll scoop",
+     "quality": "Frozen, covered, no freezer burn.",
+     "image": null
+    },
+    {
+     "name": "strawberry ice cream",
+     "temp": "10°F/-12,2°C",
+     "shelf_life": "7 Days",
+     "utensil": "#10 Zeroll scoop",
+     "quality": "Frozen, covered, no freezer burn.",
+     "image": null
+    },
+    {
+     "name": "Chocolate Ice Cream",
+     "temp": "10°F/-12,2°C",
+     "shelf_life": "7 Days",
+     "utensil": "#10 Zeroll scoop",
+     "quality": "Frozen, covered, no freezer burn.",
+     "image": null
+    },
+    {
+     "name": "Sundae Glasses",
+     "temp": "Chilled",
+     "shelf_life": "N/A",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips.",
+     "image": null
+    },
+    {
+     "name": "Maraschino Cherries",
+     "temp": "40°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "Tong/each",
+     "quality": "Bright color, in juice, with stems. No Jimmies inside",
+     "image": null
+    },
+    {
+     "name": "Brownie",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Moist, fudgy chocolate flavor, sugar cooked through, whole portions, not dry or broken, 10*9.5 CM",
+     "image": null
+    },
+    {
+     "name": "Whipped Cream",
+     "temp": "40°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "PastryBag/Tip/Machine",
+     "quality": "Thick, sweet, light vanilla flavor.",
+     "image": null
+    },
+    {
+     "name": "Cheese cake",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Not broken, light yellow color, cut by 10 portions, height 2.5\" or 6,5 cm. Spring form 9.5\" or 24cm",
+     "image": null
+    },
+    {
+     "name": "Fresh Mint Spring",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Each",
+     "quality": "Clean and dry, fresh, with no brown spots.",
+     "image": null
+    },
+    {
+     "name": "Apple Cobbler",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Not broken, 3.75\" x 4\" and 2\" height or 9.5 x 10 cm and 5cm height, not watery, hold in square shape. Drain pan",
+     "image": null
+    },
+    {
+     "name": "6\" Flour Tortillas",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "Bagged, soft, not stale, not moist 6\" or 15 cm.",
+     "image": null
+    },
+    {
+     "name": "Caramel Sauce",
+     "temp": "Room Temp",
+     "shelf_life": "7 Days",
+     "utensil": "Squeeze Bottle",
+     "quality": "Creamy, not too thick, light brown color, no sugar pieces.",
+     "image": null
+    },
+    {
+     "name": "Chocolate Jimmies",
+     "temp": "Room Temp",
+     "shelf_life": "30 Days",
+     "utensil": "tsp",
+     "quality": "Clean, dry, no clumps, no old smell.",
+     "image": null
+    },
+    {
+     "name": "Chocolate Cake round",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Each",
+     "quality": "Uniform round shape, rich chocolate brown colour, soft and moist texture, evenly baked, rich chocolate flavour, fresh aroma, and no dryness.",
+     "image": null
+    },
+    {
+     "name": "Chocolate Cake Topping",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Days",
+     "utensil": "Portioned",
+     "quality": "Smooth and glossy finish, rich chocolate colour, creamy consistency, evenly spread, rich chocolate flavour, fresh aroma, and no lumps.",
+     "image": null
+    },
+    {
+     "name": "Margarita Glass for Brownie",
+     "temp": "Room Temp",
+     "shelf_life": "N/A",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips.",
+     "image": null
+    },
+    {
+     "name": "Sanitation Buckets or Bottle",
+     "temp": "Room Temp",
+     "shelf_life": "Bucket 2 hrs",
+     "utensil": "As needed",
+     "quality": "Sanitation buckets solution changed every 2 hours, Sanitation Spray available",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Hot Holding (Bain Marie) · after Expo Inside",
+   "items": [
+    {
+     "name": "Hot Fudge Sauce",
+     "temp": "167°F/75°C",
+     "shelf_life": "3 Days",
+     "utensil": "1 oz ladle",
+     "quality": "Hot, creamy, not too thick, not burned on the sides. Stir before use",
+     "image": null
+    },
+    {
+     "name": "Black Beans Nachos",
+     "temp": "140˚F/60˚C",
+     "shelf_life": "4 Days",
+     "utensil": "3 oz Ladle",
+     "quality": "Bean should still hold shape . Not mushy looking or in slimy liquid",
+     "image": null
+    },
+    {
+     "name": "MIRCHI KA SALAN",
+     "temp": "140˚F/60˚C",
+     "shelf_life": "3 Days",
+     "utensil": "1 oz ladle",
+     "quality": "Brownish-green colour, smooth thick gravy, spicy & tangy taste, roasted nutty aroma, properly cooked chillies.",
+     "image": null
+    },
+    {
+     "name": "Queso Cheese Sauce",
+     "temp": "140˚F/60˚C",
+     "shelf_life": "4 Days",
+     "utensil": "4 oz Ladle",
+     "quality": "White Creamy Smooth not Broken",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "NACHO AND SANDWICHES(FRIDGE 1)",
+   "items": [
+    {
+     "name": "Pickled Pico",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Day",
+     "utensil": "#30 scoop",
+     "quality": "Tomato & Cilnatro should look fresh. Not Droopy of Mushy",
+     "image": null
+    },
+    {
+     "name": "Mixed Cheese",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "½ cup",
+     "quality": "Not greasy, no clumps, mixed equal amount of Jack & Cheddar cheese, white and yellow color, no odor.",
+     "image": null
+    },
+    {
+     "name": "Canned Sliced Jalapenos",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "14 pieces/portion",
+     "quality": "In brine, not dry, bright color, spicy, no broken & small pieces.",
+     "image": null
+    },
+    {
+     "name": "Cilantro Lime Crema",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Day",
+     "utensil": "Squeeze Bottle",
+     "quality": "Sour, you can feel the taste of lime, with a light cilantro flavor",
+     "image": null
+    },
+    {
+     "name": "Green Onions chopped",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "tsp",
+     "quality": "Fresh, dry, ¼\" or 0.6 cm cut, no brown spots, not slimy.",
+     "image": null
+    },
+    {
+     "name": "MAYO",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "1tbl",
+     "quality": "fresh,cold and creamy",
+     "image": null
+    },
+    {
+     "name": "TOMATO SLICE",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "each",
+     "quality": "freah, daily cut, 1/4th slice, no debris",
+     "image": null
+    },
+    {
+     "name": "LEAF Lettuce",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "each",
+     "quality": "fresh, crispy, no coloured descard",
+     "image": null
+    },
+    {
+     "name": "Sliced bread",
+     "temp": "41°F/5° C",
+     "shelf_life": "3days",
+     "utensil": "each",
+     "quality": "fresh, not broken, dry",
+     "image": null
+    },
+    {
+     "name": "Corn Tortilla Chips",
+     "temp": "Room Temp",
+     "shelf_life": "2 Days",
+     "utensil": "Quart",
+     "quality": "Crisp, not stale, fully seasoned whole chips, no broken, yellow color.",
+     "image": null
+    },
+    {
+     "name": "Nacho Platters",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "as needed",
+     "quality": "Clean, no marks or chips/grey stains",
+     "image": null
+    },
+    {
+     "name": "Sanitation Buckets or Bottle",
+     "temp": "Room Temp",
+     "shelf_life": "Bucket 2 hrs",
+     "utensil": "As needed",
+     "quality": "Sanitation buckets solution changed every 2 hours, Sanitation Spray available",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Salad (FDGE 2)/PASTA(FDGE 3)",
+   "items": [
+    {
+     "name": "Yellow Onion Julienne",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "1 TBL",
+     "quality": "Fresh, properly cut ⅛\" or 0.3 cm julienne, Bright white color, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Cilantro Fine chop",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Day",
+     "utensil": "Tbsp",
+     "quality": "Green Washed Dry no Dirt Bruised or Black Spots",
+     "image": null
+    },
+    {
+     "name": "Shredded Carrots",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "1oz weighted",
+     "quality": "Fresh, dry ⅛'' or 0.3 cm by 4\" or 10 cm cut, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Pickled Pico",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Day",
+     "utensil": "#30 scoop",
+     "quality": "Tomato & Cilnatro should look fresh. Not Droopy of Mushy",
+     "image": null
+    },
+    {
+     "name": "Ranch Dressing",
+     "temp": "40°F/5°C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Creamy, intense flavor",
+     "image": null
+    },
+    {
+     "name": "Shaved Parmesan Cheese",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "1 TBSP",
+     "quality": "Whole pieces, not over filled, no crumbs Large flakes, fresh, 1\"x1,5\" or 2.5 x 4 cm.",
+     "image": null
+    },
+    {
+     "name": "Caesar Dressing",
+     "temp": "40°F/5°C",
+     "shelf_life": "5 Days",
+     "utensil": "1.5 oz ladle",
+     "quality": "Cold, creamy, anchovy, parmesan cheese, garlic, lemon taste",
+     "image": null
+    },
+    {
+     "name": "Cut Romaine Lettuce",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Day",
+     "utensil": "4 cup",
+     "quality": "Fresh, cold, crisp, dry, drain, bright color, no brown, 1\" x 1\" or 2.5 x 2.5cm pieces.",
+     "image": null
+    },
+    {
+     "name": "Lettuce Mix",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "2 Cup",
+     "quality": "Fresh, cold, crisp, dry, drain, bright color, no brown, Romain, Kale, (1\" x 1\" or 2.5 x 2.5cm chopped), Arugula, Spinach whole.",
+     "image": null
+    },
+    {
+     "name": "Side Fruit",
+     "temp": "41°F/5° C",
+     "shelf_life": "On order",
+     "utensil": "2oz ramekin",
+     "quality": "Fresh & dry, any available fruit cut ½ '' x ½'' or 1.2 x 1.2 cm cut by order",
+     "image": null
+    },
+    {
+     "name": "Cheese Mix Shredded",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "1.0oz",
+     "quality": "Crumbles ⅜\" to ½'' or 1 to 1.2 cm, not mashed and melted, no bad odor.",
+     "image": null
+    },
+    {
+     "name": "Parm Cheese Crisps",
+     "temp": "Room Temp",
+     "shelf_life": "3 Days",
+     "utensil": "each",
+     "quality": "Whole chips, no crumbs, fresh, dry, 1\" or 2.5 cm, golden light brown, crispy, not burn, and no bitter taste.",
+     "image": null
+    },
+    {
+     "name": "Cheesy Garlic Croutons",
+     "temp": "Room Temp",
+     "shelf_life": "2 Days",
+     "utensil": "8 each",
+     "quality": "Crisp, not stale or broken, , golden brown ¾\" x ¾\" or 2 x 2 cm, not old odor, cheese and parsley, and garlic butter taste.",
+     "image": null
+    },
+    {
+     "name": "salt and pepper mix",
+     "temp": "Room Temp",
+     "shelf_life": "14days",
+     "utensil": "tsp",
+     "quality": "properly stored in tight container and no lumps",
+     "image": null
+    },
+    {
+     "name": "Romano Parsley Bread Crumbs",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "TBSP",
+     "quality": "Dry, loose, not wet, golden brown breadcrumbs, dry parsley, and red chili.",
+     "image": null
+    },
+    {
+     "name": "Alfredo sauce",
+     "temp": "40°F/5° C",
+     "shelf_life": "5days",
+     "utensil": "#10 scoop",
+     "quality": "creamy , cheese, aromate no debris",
+     "image": null
+    },
+    {
+     "name": "chilli cilantro Sauce",
+     "temp": "40°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "2 oz ladle",
+     "quality": "light pink in colour, bit spicy and cheesy in texture",
+     "image": null
+    },
+    {
+     "name": "Arrabitha sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "1 oz ladle",
+     "quality": "Fresh, smooth texture, rich tomato flavour, proper consistency and no sour smell.",
+     "image": null
+    },
+    {
+     "name": "Classic Wings Sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "#30 scoop",
+     "quality": "Clean, smooth, free from debris, garlic taste, visible chopped green onion, chopped thyme-rosemary, lemon taste.",
+     "image": null
+    },
+    {
+     "name": "Garlic Herb Butter",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Grated ⅛\" or 0.5cm blade, not over filled, no crumbs , fresh.",
+     "image": null
+    },
+    {
+     "name": "sauted fajitha veg",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Day",
+     "utensil": "1Cup",
+     "quality": "proper cut and nicely sauteed",
+     "image": null
+    },
+    {
+     "name": "black sliced olives",
+     "temp": "40°F/5°C",
+     "shelf_life": "4 Days",
+     "utensil": "TBL",
+     "quality": "Good and bright coloured in baine",
+     "image": null
+    },
+    {
+     "name": "sweet corn",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "TBL",
+     "quality": "fresh and sweet in taste",
+     "image": null
+    },
+    {
+     "name": "Grated Parmesan cheese",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "2 Cup",
+     "quality": "Fresh, cold, crisp, dry, drain, bright color, no brown, Romain, Kale, (1\" x 1\" or 2.5 x 2.5cm chopped), Arugula, Spinach whole.",
+     "image": null
+    },
+    {
+     "name": "tangy salsa",
+     "temp": "40°F/5°C",
+     "shelf_life": "3 Days",
+     "utensil": "TBL",
+     "quality": "bright in red, spice and tangy in taste",
+     "image": null
+    },
+    {
+     "name": "Roastad Red Peppers Diced",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "¼ cup",
+     "quality": "Bright red color , fresh, not slimy, ¼\" or 0.3cm diced, drain pan",
+     "image": null
+    },
+    {
+     "name": "Cavatappi Pasta",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Cold, cooked 'al-dente' not sticky or slimy, not beyond the shelf-life, no odor, 8oz or 227gr and 5oz or 142 gr 5 oz for kids, light oil.",
+     "image": null
+    },
+    {
+     "name": "Blanched pasta(penne)",
+     "temp": "40°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "cook aldentae, not ranceed smell",
+     "image": null
+    },
+    {
+     "name": "Pomodoro Sauce",
+     "temp": "40°F/5° C",
+     "shelf_life": "5 DAYS",
+     "utensil": "1 oz ladle",
+     "quality": "Bright color, onion, garlic, oregano",
+     "image": null
+    },
+    {
+     "name": "Garlic Bread",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Cold, cooked 'al-dente' not sticky or slimy, not beyond the shelf-life, no odor, 8oz or 227gr and 5oz or 142 gr 5 oz for kids, light oil.",
+     "image": null
+    },
+    {
+     "name": "Romano Cheese Grated",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Not wet",
+     "image": null
+    },
+    {
+     "name": "Mint",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Days",
+     "utensil": "Each",
+     "quality": "Fresh, no burns",
+     "image": null
+    },
+    {
+     "name": "Veg Biryani",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Aromatic and soft cooked rice with indian spices",
+     "image": null
+    },
+    {
+     "name": "Chicken biryani",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Aromatic and soft cooked rice with indian spices and chicken",
+     "image": null
+    },
+    {
+     "name": "Fried Onion",
+     "temp": "Room Temp",
+     "shelf_life": "7 Days",
+     "utensil": "Tbl",
+     "quality": "Crisp and golden brown not oily",
+     "image": null
+    },
+    {
+     "name": "Roasted Papad",
+     "temp": "Room Temp",
+     "shelf_life": "7 Days",
+     "utensil": "Each",
+     "quality": "Crisp and properly cooked and rolled, not broken",
+     "image": null
+    },
+    {
+     "name": "Raitha",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "1 oz ladle",
+     "quality": "Fresh white colour, creamy consistency, smooth texture, mild tangy flavour, fresh curd aroma, properly mixed ingredients, no excess water separation, and no sour or off-smell.",
+     "image": null
+    },
+    {
+     "name": "Ghee",
+     "temp": "Room Temp",
+     "shelf_life": "7 days",
+     "utensil": "TBL",
+     "quality": "clean ,free from debris",
+     "image": null
+    },
+    {
+     "name": "Arrabitha vegs",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Portioned",
+     "quality": "Fresh, evenly cut vegetables with vibrant colour and no spoilage.",
+     "image": null
+    },
+    {
+     "name": "fresh oregano",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "TBL",
+     "quality": "Fresh green leaves, aromatic and free from discoloration.",
+     "image": null
+    },
+    {
+     "name": "chopped parsly",
+     "temp": "41°F/5° C",
+     "shelf_life": "1day",
+     "utensil": "TBL",
+     "quality": "Freshly chopped, vibrant green, clean and free from yellow leaves.",
+     "image": null
+    },
+    {
+     "name": "fresh basil hand torn 3pc into small pc",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "TBL",
+     "quality": "Fresh green leaves, hand-torn into small pieces, aromatic and undamaged.",
+     "image": null
+    },
+    {
+     "name": "pesto veg",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 days",
+     "utensil": "Portioned",
+     "quality": "Fresh vegetables, properly coated with pesto and maintaining natural colour.",
+     "image": null
+    },
+    {
+     "name": "pesto mayo",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 days",
+     "utensil": "TBL",
+     "quality": "Smooth, creamy consistency, fresh aroma and proper pesto flavour.",
+     "image": null
+    },
+    {
+     "name": "carameelised onion",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "TBL",
+     "quality": "Golden-brown colour, soft texture, naturally sweet flavour and no burning.",
+     "image": null
+    },
+    {
+     "name": "white cheddar cheese slice",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 days",
+     "utensil": "Portioned",
+     "quality": "Fresh, uniform slices, proper colour and texture, stored chilled.",
+     "image": null
+    },
+    {
+     "name": "white balsamic vinaigrette",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 days",
+     "utensil": "1 oz ladle",
+     "quality": "Light golden to pale yellow colour, smooth liquid consistency, tangy and mildly sweet flavour, fresh vinegar aroma, well-balanced seasoning, no foreign particles, and no off-smell.",
+     "image": null
+    },
+    {
+     "name": "Diced tamotoes",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "TBL",
+     "quality": "Fresh, evenly diced, firm texture and free from excess liquid.",
+     "image": null
+    },
+    {
+     "name": "Tangi BBQ sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 days",
+     "utensil": "TBL",
+     "quality": "Smooth consistency, balanced tangy and smoky flavour, fresh aroma.",
+     "image": null
+    },
+    {
+     "name": "Chocolate Cake round",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 days",
+     "utensil": "Portioned",
+     "quality": "Fresh, moist texture, uniform round shape and proper appearance.",
+     "image": null
+    },
+    {
+     "name": "Chocolate Cake Topping",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 days",
+     "utensil": "Portioned",
+     "quality": "Smooth consistency, rich chocolate flavour and evenly spreadable texture.",
+     "image": null
+    },
+    {
+     "name": "choco chips",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 days",
+     "utensil": "Portioned",
+     "quality": "Uniform chocolate brown colour, small and evenly shaped pieces, firm texture, rich chocolate flavour, sweet aroma, no moisture, no melting or clumping, and no foreign particles.",
+     "image": null
+    },
+    {
+     "name": "Chilli cheese Mixture",
+     "temp": "41°F/5° C",
+     "shelf_life": "3days",
+     "utensil": "Portioned",
+     "quality": "Freshly prepared, creamy consistency, evenly mixed and balanced spicy flavour.",
+     "image": null
+    },
+    {
+     "name": "Honey Citrus dressing",
+     "temp": "41°F/5° C",
+     "shelf_life": "5days",
+     "utensil": "TBL",
+     "quality": "Smooth consistency, balanced sweetness and citrus flavour, well emulsified.",
+     "image": null
+    },
+    {
+     "name": "Red peppers julienne strips",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Portioned",
+     "quality": "Fresh, thin and evenly cut strips with vibrant red colour.",
+     "image": null
+    },
+    {
+     "name": "Orange segments",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Portioned",
+     "quality": "Fresh, juicy, properly segmented and free from seeds and excess pith.",
+     "image": null
+    },
+    {
+     "name": "Dried Cranberries",
+     "temp": "Room Temp",
+     "shelf_life": "7 days",
+     "utensil": "TBL",
+     "quality": "Fresh, soft and chewy texture, uniform colour and free from moisture or mould.",
+     "image": null
+    },
+    {
+     "name": "BALSAMIC REDUCTION",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "",
+     "quality": "Free from debries, should be sweet in taste",
+     "image": null
+    },
+    {
+     "name": "Sanitation Buckets or Bottle",
+     "temp": "Room Temp",
+     "shelf_life": "Bucket 2 hrs",
+     "utensil": "As needed",
+     "quality": "Sanitation buckets solution changed every 2 hours, Sanitation Spray available",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Fry",
+   "items": [
+    {
+     "name": "French Fries",
+     "temp": "0°F/-18°C",
+     "shelf_life": "7 Days",
+     "utensil": "5 oz/142 g",
+     "quality": "Frozen in bags, not broken, not over stacked. No small fries",
+     "image": null
+    },
+    {
+     "name": "Masala Fries",
+     "temp": "0°F/-18°C",
+     "shelf_life": "7 Days",
+     "utensil": "5 oz/142 g/350 gms",
+     "quality": "Frozen in bags & no ice crystals",
+     "image": null
+    },
+    {
+     "name": "Mac can Veg Pattie",
+     "temp": "0°F/-18°C",
+     "shelf_life": "7 Days",
+     "utensil": "Portioned",
+     "quality": "Frozen in bags & no ice crystals",
+     "image": null
+    },
+    {
+     "name": "Mac can Herb Chilli Pattie",
+     "temp": "0°F/-18°C",
+     "shelf_life": "7 Days",
+     "utensil": "Portioned",
+     "quality": "Frozen in bags & no ice crystals",
+     "image": null
+    },
+    {
+     "name": "Potato Wedges",
+     "temp": "0°F/-18°C",
+     "shelf_life": "7 Days",
+     "utensil": "Portioned",
+     "quality": "Frozen in bags & no ice crystals",
+     "image": null
+    },
+    {
+     "name": "Falafel tikki",
+     "temp": "0°F/-18°C",
+     "shelf_life": "7 Days",
+     "utensil": "Portioned",
+     "quality": "Frozen,round tikki with green colour , not broken",
+     "image": null
+    },
+    {
+     "name": "Spring Roll",
+     "temp": "0°F/-18°C",
+     "shelf_life": "5 Days",
+     "utensil": "EACH",
+     "quality": "Frozen, intact wrapping, not broken",
+     "image": null
+    },
+    {
+     "name": "Breaded Onion Rings",
+     "temp": "0°F/-18°C",
+     "shelf_life": "1 Day",
+     "utensil": "9 ounces",
+     "quality": "Fully breaded, not limp, not wet, firm ½ \" or 1.2 cm cut of the onion.",
+     "image": null
+    },
+    {
+     "name": "sour cream",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "#30,#12,#100",
+     "quality": "cold, creamy ,fresh from debris",
+     "image": null
+    },
+    {
+     "name": "Balsamic tomotoes",
+     "temp": "41°F/5° C",
+     "shelf_life": "2days",
+     "utensil": "1/3cup",
+     "quality": "fresh daily, bright colour, drain pan 3/8",
+     "image": null
+    },
+    {
+     "name": "Shaved Parmesan Cheese",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "1 TBSP",
+     "quality": "Whole pieces, not over filled, no crumbs Large flakes, fresh, 1\"x1,5\" or 2.5 x 4 cm.",
+     "image": null
+    },
+    {
+     "name": "Grated Parmesan cheese",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "2 Cup",
+     "quality": "Fresh, cold, crisp, dry, drain, bright color, no brown, Romain, Kale, (1\" x 1\" or 2.5 x 2.5cm chopped), Arugula, Spinach whole.",
+     "image": null
+    },
+    {
+     "name": "Honey Mustard",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "2oz ladle",
+     "quality": "Creamy, visible Cayenne, honey, mustard, light apple vinegar flavor.",
+     "image": null
+    },
+    {
+     "name": "Orange Chili Aioli",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "2 oz ladle",
+     "quality": "Sweet orange flavor, creamy, with a good amount of spice on the finish.",
+     "image": null
+    },
+    {
+     "name": "chipotle aioli",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "tbl",
+     "quality": "smooth, creamy, chipotle puree mixed evenly",
+     "image": null
+    },
+    {
+     "name": "Ranch Dressing",
+     "temp": "40°F/5°C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Creamy, intense flavor",
+     "image": null
+    },
+    {
+     "name": "Guacamole Ranch Dressing",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "Squeeze Bottle",
+     "quality": "Slightly green in color, full of herbs, love all seasoning mix and smoked paprika, taste of guacamole.",
+     "image": null
+    },
+    {
+     "name": "Canned Sliced Jalapenos",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "14 pieces/portion",
+     "quality": "In brine, not dry, bright color, spicy, no broken & small pieces.",
+     "image": null
+    },
+    {
+     "name": "Green Onions chopped",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "tsp",
+     "quality": "Fresh, dry, ¼\" or 0.6 cm cut, no brown spots, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Red Peppers Diced",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "¼ cup",
+     "quality": "Bright red color , fresh, not slimy, ¼\" or 0.3cm diced, drain pan",
+     "image": null
+    },
+    {
+     "name": "cowboy caviar",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "tbl",
+     "quality": "mix of bell pepper, cunks in bright in colour",
+     "image": null
+    },
+    {
+     "name": "Tangy salsa",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "2 oz ladle",
+     "quality": "Brighty in red, spice and tangy in taste",
+     "image": null
+    },
+    {
+     "name": "Tarter Sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "2 oz ladle",
+     "quality": "Smoothy, not lumpy with gherkins and onion in it",
+     "image": null
+    },
+    {
+     "name": "Carrot Sticks",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Cold, crisp, no brown ends, 4 inch cut",
+     "image": null
+    },
+    {
+     "name": "Bangkok slaw",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "#12 scoop",
+     "quality": "Fresh, dry, orange color, a hint of orange aioli , cabbage cut 1/8 inch, visible shredded carrot.",
+     "image": null
+    },
+    {
+     "name": "Beiruti Hummus",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 days",
+     "utensil": "Portioned",
+     "quality": "Silky,Smoothy and proper consistency",
+     "image": null
+    },
+    {
+     "name": "Beetroot Hummus",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 days",
+     "utensil": "Portioned",
+     "quality": "Bright Beet Colored,Silky,Smoothy and proper consistency",
+     "image": null
+    },
+    {
+     "name": "Taztazki",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "Portioned",
+     "quality": "Fresh, Cucumber flavored and not runny",
+     "image": null
+    },
+    {
+     "name": "Mezze Veg Cut",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Day",
+     "utensil": "Portioned",
+     "quality": "Fresh and Crunchy",
+     "image": null
+    },
+    {
+     "name": "potato skin Full and Half",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "each",
+     "quality": "whole pieces, not broken,dry, not soggy",
+     "image": null
+    },
+    {
+     "name": "Leaf Lettuce",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh, green, washed, cold, crisp, dry, bright color, no brown, not wilted, plastic container, drain, 3\" tall x 4\" wide or 7.5 tall by 10cm wide.",
+     "image": null
+    },
+    {
+     "name": "Shredded Romaine Lettuce",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "½ cup",
+     "quality": "Fresh, cold, crisp, dry, drain, plastic container, bright color, not brown, ¼ inch.",
+     "image": null
+    },
+    {
+     "name": "Chicken Wings Full and Half",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Not slimy or dry, good smoke profile & dry rub, 16 oz aprox or 425 to 450 gr.",
+     "image": null
+    },
+    {
+     "name": "Tupelo Chicken/Kid Tenders",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Portioned",
+     "quality": "Fresh daily, fully breaded, portion 5 to 6 pieces, 10oz or 285 gr, not wet.",
+     "image": null
+    },
+    {
+     "name": "Milanesa Chicken Breast Prepped",
+     "temp": "40°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh daily, fully breaded",
+     "image": null
+    },
+    {
+     "name": "Fried Chicken Slider",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Days",
+     "utensil": "Each",
+     "quality": "Breaded no Meat Showing not Wet Chipped or Breading Missing",
+     "image": null
+    },
+    {
+     "name": "Crispy Chicken 5 oz",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Portioned",
+     "quality": "Fresh daily, fully breaded, not wet, 5oz or 142gr chicken before breaded, 6oz or 170gr after breading.",
+     "image": null
+    },
+    {
+     "name": "Fish N Chips ( Breaded )",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh daily, fully breaded,proper seasoned",
+     "image": null
+    },
+    {
+     "name": "Spicy Shrimp Breading",
+     "temp": "Room Temp",
+     "shelf_life": "7 Days",
+     "utensil": "Portioned",
+     "quality": "8 oz, Fully breaded",
+     "image": null
+    },
+    {
+     "name": "Spicy Shrimp (Home Made)",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "6oz or 170 gr shrimp + 1oz or 30ml buttermilk",
+     "image": null
+    },
+    {
+     "name": "Seasoned Flour",
+     "temp": "Room Temp",
+     "shelf_life": "7 Days",
+     "utensil": "Container",
+     "quality": "Room temperature, completely mixed, no clumps.",
+     "image": null
+    },
+    {
+     "name": "Olive Oil",
+     "temp": "Room Temp",
+     "shelf_life": "5 Days",
+     "utensil": "Squeez Bottle",
+     "quality": "Light, waterless",
+     "image": null
+    },
+    {
+     "name": "Basil Oil",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "tsp",
+     "quality": "Clean, smooth, free from debris, basil taste,",
+     "image": null
+    },
+    {
+     "name": "Cajun Seasoning",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "tsp",
+     "quality": "properly stored in tight container and no lumps",
+     "image": null
+    },
+    {
+     "name": "Veg aromat",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "tsp",
+     "quality": "properly stored in tight container and no lumps",
+     "image": null
+    },
+    {
+     "name": "Peri peri sprinkler",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "TBL",
+     "quality": "properly stored in tight container and no lumps",
+     "image": null
+    },
+    {
+     "name": "sumac powder",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "TBL",
+     "quality": "properly stored in tight container and no lumps",
+     "image": null
+    },
+    {
+     "name": "smoke paprika",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "TBL",
+     "quality": "properly stored in tight container and no lumps",
+     "image": null
+    },
+    {
+     "name": "Classic Wings Sauce",
+     "temp": "Room Temp/4 hours",
+     "shelf_life": "7 Days",
+     "utensil": "Squeeze Bottle",
+     "quality": "Smooth, not separated, bright red color, spicy, vinegar taste.",
+     "image": null
+    },
+    {
+     "name": "Tangy bbq Sauce",
+     "temp": "Room Temp/4 hours",
+     "shelf_life": "7 Days",
+     "utensil": "Squeeze Bottle",
+     "quality": "Smooth, not separated, bright brown color, sweet and spice, vinegar taste.",
+     "image": null
+    },
+    {
+     "name": "Pita Chips",
+     "temp": "Room Temp",
+     "shelf_life": "1 Days",
+     "utensil": "Nos",
+     "quality": "Fresh, dry and crisp",
+     "image": null
+    },
+    {
+     "name": "Fried flour tortilla strips",
+     "temp": "Room Temp",
+     "shelf_life": "1day",
+     "utensil": "cup",
+     "quality": "crispy , not stale and oil",
+     "image": null
+    },
+    {
+     "name": "Bruscehetta bread",
+     "temp": "Room Temp",
+     "shelf_life": "2 Days",
+     "utensil": "each",
+     "quality": "fresh and not to be dry, cut 4 1/2inch*1/2\"",
+     "image": null
+    },
+    {
+     "name": "Salt and Pepper Mixture",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "Portioned",
+     "quality": "The mixture should be dry and evenly mixed, black pepper coarse 1 to 3 salt. Labeled",
+     "image": null
+    },
+    {
+     "name": "Bacon diced",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "TBL",
+     "quality": "Properly cooked, evenly diced, crispy texture, golden-brown colour and fresh aroma.",
+     "image": null
+    },
+    {
+     "name": "Grill chicken diced",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "TBL",
+     "quality": "Properly grilled, evenly diced, juicy texture, golden-brown appearance and fully cooked.",
+     "image": null
+    },
+    {
+     "name": "Gochujang Honey sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "TBL",
+     "quality": "Smooth consistency, balanced sweet and spicy flavour, fresh aroma and proper colour.",
+     "image": null
+    },
+    {
+     "name": "Seaseme seeds",
+     "temp": "Room Temp",
+     "shelf_life": "7 Days",
+     "utensil": "TBL",
+     "quality": "Fresh, clean, dry, uniform in colour and free from moisture or foreign particles.",
+     "image": null
+    },
+    {
+     "name": "Guacamole",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "#30 scoop",
+     "quality": "Fresh green color, no dark spots, smooth with some chunks, not watery, contains onion, lime juice, jalapenos, and cilantro.",
+     "image": null
+    },
+    {
+     "name": "Sanitation Buckets or Bottle",
+     "temp": "Room Temp",
+     "shelf_life": "Bucket 2 hrs",
+     "utensil": "As needed",
+     "quality": "Sanitation buckets solution changed every 2 hours, Sanitation Spray available",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Hot Holding (Bain Marie) · after Fry",
+   "items": [
+    {
+     "name": "Smokehouse Beans",
+     "temp": "140°F/60°C",
+     "shelf_life": "4 Days / One shift",
+     "utensil": "3 oz Ladle",
+     "quality": "Smoky, sweet flavor, beans should be whole, not split",
+     "image": null
+    },
+    {
+     "name": "Golden Mashed Potatoes",
+     "temp": "140°F/60°C",
+     "shelf_life": "3 Days/ 4 hours",
+     "utensil": "#10 scoop",
+     "quality": "Hot, creamy, not dry, light white color, not burnt on the edges, held in a scortch bag in the hot Bain Marie.",
+     "image": null
+    },
+    {
+     "name": "Queso Cheese Sauce",
+     "temp": "167°F/75°C",
+     "shelf_life": "5 DAYS",
+     "utensil": "3oz ladle",
+     "quality": "Light yellow color, creamy, smooth, hot , not curdled, not burnt on the edges in the Scorch bag in the hot Bain Marie, stir before use.",
+     "image": null
+    },
+    {
+     "name": "BBQ Sauce",
+     "temp": "167°F/75°C",
+     "shelf_life": "4 Days/ One shift",
+     "utensil": "2oz ladle",
+     "quality": "Hot, not bitter, dark red color, thick texture, apple cider vinegar and molasses sweet flavor, not burnt on the edges, held in a scortch bag in the hot Bain Marie, stir before use.",
+     "image": null
+    },
+    {
+     "name": "Brown sauce",
+     "temp": "167°F/75°C",
+     "shelf_life": "4 Days/ One shift",
+     "utensil": "2oz ladle",
+     "quality": "Rich brown colour, smooth and glossy texture, thick consistency, well-balanced savoury flavour, no lumps, no burnt smell, and fresh aroma.",
+     "image": null
+    },
+    {
+     "name": "Red Caramelized onion",
+     "temp": "167°F/75°C",
+     "shelf_life": "2 Days/ one shift",
+     "utensil": "TBSP",
+     "quality": "Bright brown color, no odor, nice caramelized flavour",
+     "image": null
+    },
+    {
+     "name": "Butter",
+     "temp": "167°F/75°C",
+     "shelf_life": "1 Days/ one shift",
+     "utensil": "TBSP",
+     "quality": "Fresh, pale yellow colour, smooth texture, creamy taste, rich buttery aroma, no rancid smell.",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "B-1 & B-2 Broiler Station",
+   "items": [
+    {
+     "name": "Tortilla Straws",
+     "temp": "Room Temp",
+     "shelf_life": "2 Day",
+     "utensil": "⅓ cup",
+     "quality": "Crisp not stale ¼\" or 0.6 cm cut, golden brown",
+     "image": null
+    },
+    {
+     "name": "shoestring onion",
+     "temp": "Room Temp",
+     "shelf_life": "1 Day",
+     "utensil": "cup",
+     "quality": "crispy and thin, not soggy",
+     "image": null
+    },
+    {
+     "name": "Cole Slaw",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "#12 scoop",
+     "quality": "Creamy, cabbage fully coated, cut ⅛\" or 3mm, visible shredded carrot, crispy, sweet, no liquid.",
+     "image": null
+    },
+    {
+     "name": "Leaf Lettuce",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh, green, washed, cold, crisp, dry, bright color, no brown, not wilted, plastic container, drain, 3\" tall x 4\" wide or 7.5 tall by 10cm wide.",
+     "image": null
+    },
+    {
+     "name": "Sliced Tomatoes (4x5 by ¼\" slice)",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh bright red color, plastic container, drain pan, ¼\" or 6mm slices.",
+     "image": null
+    },
+    {
+     "name": "Sliced Pickles",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "In brine, not dry, bright color, no broken pieces, salty and sour, ¼\" or 6mm slices.",
+     "image": null
+    },
+    {
+     "name": "White Cheddar Cheese slice",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Slices",
+     "quality": "Not greasy, whole slices, 4\" x 4\" or 10 x 10cm, no crumbs,white color, weight of ¾ oz or 21 gr each slice, no mold on the edges.",
+     "image": null
+    },
+    {
+     "name": "American Cheese",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Slices",
+     "quality": "Not greasy, whole slices, 4\" x 4\" or 10 x 10cm, no crumbs, yellow color, weight of ¾ oz or 21 gr each slice, no mold on the edges.",
+     "image": null
+    },
+    {
+     "name": "Spicy Mayo",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Creamy, pink color, strong spicy flavour",
+     "image": null
+    },
+    {
+     "name": "Enchillada sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "tbl",
+     "quality": "bright colour, spicy sauce texture",
+     "image": null
+    },
+    {
+     "name": "Ranch Dressing",
+     "temp": "40°F/5°C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Creamy, intense flavor",
+     "image": null
+    },
+    {
+     "name": "Guacamole Ranch Dressing",
+     "temp": "40°F/5°C",
+     "shelf_life": "2 Days",
+     "utensil": "Squeeze Bottle",
+     "quality": "Slightly green in color, full of herbs, love all seasoning mix and smoked paprika, taste of guacamole.",
+     "image": null
+    },
+    {
+     "name": "Tex mex mayo",
+     "temp": "40°F/5°C",
+     "shelf_life": "3 days",
+     "utensil": "tbl",
+     "quality": "creamy with taste of smoky chipotle",
+     "image": null
+    },
+    {
+     "name": "Texmex Marination",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "Brush",
+     "quality": "bright colour,with stem of coriander,with taste of chipotle",
+     "image": null
+    },
+    {
+     "name": "Huli huli sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "Brush",
+     "quality": "thck consistency of blasting flovor with tangy taste",
+     "image": null
+    },
+    {
+     "name": "Tangy salsa",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "2 oz ladle",
+     "quality": "Brighty in red, spice and tangy in taste",
+     "image": null
+    },
+    {
+     "name": "Legendary Sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 DAYS",
+     "utensil": "TBSP",
+     "quality": "With semi-sweet flavor",
+     "image": null
+    },
+    {
+     "name": "Garlic Aioli",
+     "temp": "40°F/5°C",
+     "shelf_life": "7 DAYS",
+     "utensil": "Tbsp",
+     "quality": "Thick Creamy Smooth no Lumps",
+     "image": null
+    },
+    {
+     "name": "Shredded Romaine Lettuce",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "½ cup",
+     "quality": "Fresh, cold, crisp, dry, drain, plastic container, bright color, not brown, ¼ inch.",
+     "image": null
+    },
+    {
+     "name": "Grilled Onions",
+     "temp": "40°F/5°C",
+     "shelf_life": "3 DAYS",
+     "utensil": "1 oz Portion",
+     "quality": "White Fresh not Bruised or Brown Spots",
+     "image": null
+    },
+    {
+     "name": "Shaved Yellow Onions",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "¾ cup",
+     "quality": "Fresh, not broken, 1/16\" or 0.15 cm cut, in water.",
+     "image": null
+    },
+    {
+     "name": "Bacon Onion Jam",
+     "temp": "40°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "1 oz Ladle",
+     "quality": "Thick Dark Brown Paste not Separated",
+     "image": null
+    },
+    {
+     "name": "Chipotle Onions",
+     "temp": "40°F/5°C",
+     "shelf_life": "4 DAYS",
+     "utensil": "1 oz",
+     "quality": "Deep Red Sauce Caramelized Onion no Mold or Burnt Specs",
+     "image": null
+    },
+    {
+     "name": "Spicy Mayo",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "TBSP",
+     "quality": "Creamy, pink color, strong spicy flavour",
+     "image": null
+    },
+    {
+     "name": "Hot Honey",
+     "temp": "40°F/5°C",
+     "shelf_life": "7 Days",
+     "utensil": "Squeez Bottle",
+     "quality": "Clear thick syrup with red pepper flake not cloudy",
+     "image": null
+    },
+    {
+     "name": "Arugula",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Days",
+     "utensil": "Weight",
+     "quality": "Fresh, cold, crisp, dry, drain, bright color, no brown",
+     "image": null
+    },
+    {
+     "name": "Chorizo sliced",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Slices",
+     "quality": "Bright red color, no rancid odor, not broken, 45° bias, ¼\" or 0.6 cm cut, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Bacon Sliced (Pork)",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Each strips",
+     "quality": "Crispy, not greasy or burnt, whole strips, weight of ¾ oz, 21 gr, 6\"x1\" or 14x2.5 cm.",
+     "image": null
+    },
+    {
+     "name": "5oz or 142gr Steak Burger Patties",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh bright red color, no rancid odor, not broken, 1\" by 4\" aprox or 2cm by 10 to 10,5cm, drain, 7oz or 198 gr, not slimy.",
+     "image": null
+    },
+    {
+     "name": "3oz or 85gr Smashed Burger ball",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh bright red color, no rancid odor, not broken, ½\" to ¾\" by 3\" or 1,5 by 8 cm, drain, 3 oz or 85 gr, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Eggs",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Each",
+     "quality": "Fresh, not broken",
+     "image": null
+    },
+    {
+     "name": "3oz or 85gr Steak Burger Patties Kids",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh bright red color, no rancid odor, not broken, ½\" to ¾\" by 4\" or 1,5cm by 10 to 10,5cm, drain, 6oz or 170 gr, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Ribs",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Not slimy or dry, good smoked profile & Love All Spice Blend, dipped with rib mop, 11 to 13 bones, 1.5 to 1.75lb or 650 to 700 gr each portion wrapped with plastic PVC film.",
+     "image": null
+    },
+    {
+     "name": "BBQ Chicken optional",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Half chicken, not slimy or dry, good smoked profile & Love All Spice Blend, 1.5 to 1.75lb or 650 to 700 gr, dipped with BBQ dip, wrapped with plastic PVC film.",
+     "image": null
+    },
+    {
+     "name": "Shrimp for Fajita 6 oz or 170gr optional",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Wrapped, topped with ice bag, drain pan, bright color, not slimy, fresh smell no bad odor, 6oz or 170gr.",
+     "image": null
+    },
+    {
+     "name": "Salmon Fillets 6.5 oz or 180 gr",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Wrapped, topped with ice bag, drain pan, bright pink color, not slimy, fresh smell no bad odor, 6oz or 170gr.",
+     "image": null
+    },
+    {
+     "name": "Marinated Chicken 6oz or 170gr",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Marinated, fresh bright color, seasoned, no odor, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Texmex Chicken skewer",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Not broken, Chicken to be well coated with marination",
+     "image": null
+    },
+    {
+     "name": "NY Steak ( 8oz or 228gr)",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh Chilled, red color, no rancid smell or discoloration, no blood, drain, 12oz or 340gr, not slimy.",
+     "image": null
+    },
+    {
+     "name": "chicken patty local(142 gms)",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh bright color, no rancid odor, not broken, 1\" by 4\" aprox or 2cm by 10 to 10,5cm, drain, 167 gr, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Steak Fajitas Beef (6oz or 170gr)",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Steak marinated beef , fresh bright red color, not brown, no odor, 6 oz or 170 gr.",
+     "image": null
+    },
+    {
+     "name": "Kid Dogs",
+     "temp": "40°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Each",
+     "quality": "Bright color, not slimy or broken",
+     "image": null
+    },
+    {
+     "name": "Kid Dog Buns",
+     "temp": "Room Temp",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "Fresh, soft, not stale, wrapped",
+     "image": null
+    },
+    {
+     "name": "Burger Buns",
+     "temp": "Room Temp",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "Fresh, soft, not stale, not beyond shelf-life, wrapped, bright, shiny light brown color, 2\"x4\" pr 5x10 cm, 3oz or 85gr.",
+     "image": null
+    },
+    {
+     "name": "Slider Bun",
+     "temp": "Room Temp",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "Fresh, soft, not stale, wrapped, bright shiny light brown color, not beyond shelf-life, 1oz or 30g, 3\"x2\" or 7.5x 5 cm.",
+     "image": null
+    },
+    {
+     "name": "Fajita Onion & Pepper Mix",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh, 7oz or 200gr portion, marinated with steak marinade , ¼\" or 0.6 cm cut strips",
+     "image": null
+    },
+    {
+     "name": "Grilled Half Lemon",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Bright yellow color, perfect diamond mark, not burnt.",
+     "image": null
+    },
+    {
+     "name": "Spicy Mustard Glaze",
+     "temp": "40°F/5°C",
+     "shelf_life": "5 Days",
+     "utensil": "Squeeze Bottle",
+     "quality": "Not separated, mustard seed, Dijon, honey, and spice flavour profile.",
+     "image": null
+    },
+    {
+     "name": "Mexican mix",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "TBL",
+     "quality": "Flavoured of garlic,tomato, bright in colour",
+     "image": null
+    },
+    {
+     "name": "Mexican bean mix",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "TBL",
+     "quality": "Crush consistency,with beans,garlic flavoured and spices",
+     "image": null
+    },
+    {
+     "name": "Texmex marinated paneer",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "proper cut paneer size 2\"*2\" well coated with texmex marinate",
+     "image": null
+    },
+    {
+     "name": "Pilaf rice",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh,no smell,no overboiled",
+     "image": null
+    },
+    {
+     "name": "Quesadilla burger patty",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "Portioned",
+     "quality": "Fresh,150 gms,Should be firm, well baked and not mashy",
+     "image": null
+    },
+    {
+     "name": "Cottage cheese slice",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 days",
+     "utensil": "Portioned",
+     "quality": "Fresh, 142gr, no rancid smell,not sticky",
+     "image": null
+    },
+    {
+     "name": "Huli huli skewers",
+     "temp": "41°F/5° C",
+     "shelf_life": "3days",
+     "utensil": "Portioned",
+     "quality": "fresh, skewered properly, all veg intact",
+     "image": null
+    },
+    {
+     "name": "Daily Veg 5 oz",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Bright color, 5oz/ 142gr portion, not slimy, w/garlic herb butter 100#, seasoning, not slimy, al dente.",
+     "image": null
+    },
+    {
+     "name": "Salt and Pepper Mixture",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "Shaker",
+     "quality": "The mixture should be dry and evenly mixed, black pepper coarse 1 to 3 salt. Labeled",
+     "image": null
+    },
+    {
+     "name": "Love All Spice",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "Shaker",
+     "quality": "Dredge can with lid (pink) Spices are loose and flowing, not clumped together, mix herbs, red color. Labeled",
+     "image": null
+    },
+    {
+     "name": "Vegetable Oil",
+     "temp": "Room Temp",
+     "shelf_life": "14 Days",
+     "utensil": "Spray bottle",
+     "quality": "Clean, free from debris. Labeled",
+     "image": null
+    },
+    {
+     "name": "Grain Mustard Sauce",
+     "temp": "40°F/5°C",
+     "shelf_life": "4 DAYS",
+     "utensil": "2 oz Ladle",
+     "quality": "Light Yellow Thick Smooth",
+     "image": null
+    },
+    {
+     "name": "Sliced Tomatoes (4x5 by ¼\" slice)",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh bright red color, plastic container, drain pan, ¼\" or 6mm slices.",
+     "image": null
+    },
+    {
+     "name": "Herb Aioli",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "TBL",
+     "quality": "The fresh taste of the herbs should be felt",
+     "image": null
+    },
+    {
+     "name": "Pickle Chips",
+     "temp": "41°F/5° C",
+     "shelf_life": "5 Days",
+     "utensil": "Each",
+     "quality": "Sweet and sour, mustbe whole not broken",
+     "image": null
+    },
+    {
+     "name": "Green Onions chopped",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "tsp",
+     "quality": "Fresh, dry, ¼\" or 0.6cm cut, no brown spots, not slimy.",
+     "image": null
+    },
+    {
+     "name": "Jalapeno Slaw",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Days",
+     "utensil": "#30 Scoop",
+     "quality": "Creamy Crisp Moistened from dressing. Not soupy",
+     "image": null
+    },
+    {
+     "name": "Fajita Skillets (round or crescent)",
+     "temp": "Placed on the burner",
+     "shelf_life": "N/A",
+     "utensil": "as needed",
+     "quality": "Clean, not rusty, no splits or cracks",
+     "image": null
+    },
+    {
+     "name": "Steak Marination",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "Spray bottle",
+     "quality": "",
+     "image": null
+    },
+    {
+     "name": "Sanitation Buckets or Bottle",
+     "temp": "Room Temp",
+     "shelf_life": "Bucket 2 hrs",
+     "utensil": "as needed",
+     "quality": "Sanitation buckets solution changed every 2 hours, Sanitation Spray available",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "GRILL SECTIONS local items",
+   "items": [
+    {
+     "name": "Shredded spinach",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Portioned",
+     "quality": "fresh cut with 1/4\" chiffonade",
+     "image": null
+    },
+    {
+     "name": "Avocado",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh, soft, not over ripe",
+     "image": null
+    },
+    {
+     "name": "Green apple",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Each",
+     "quality": "Fresh 1/4 \" cut slice",
+     "image": null
+    },
+    {
+     "name": "Pickled Pico",
+     "temp": "40°F/5°C",
+     "shelf_life": "1 Day",
+     "utensil": "#30 scoop",
+     "quality": "Tomato & Cilnatro should look fresh. Not Droopy of Mushy",
+     "image": null
+    },
+    {
+     "name": "Pico de Gallo",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Day",
+     "utensil": "#30 scoop",
+     "quality": "Fresh daily, bright red color, drain pan, ¼\" or 0.3cm, not watery, red firm tomatoes, yellow onion, cilantro, and jalapeno.",
+     "image": null
+    },
+    {
+     "name": "Mint Chutney",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "2oz ladle",
+     "quality": "Fresh , Bright Green colour, Not too spicy",
+     "image": null
+    },
+    {
+     "name": "Lemon Wedges",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Each",
+     "quality": "Fresh, proper Wedges cut, Dily cut",
+     "image": null
+    },
+    {
+     "name": "Kadai Veg cut",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "Fresh and diced 1/1\" cube, not sticky",
+     "image": null
+    },
+    {
+     "name": "Chopped Coriander",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Each",
+     "quality": "Fresh, Dry, Green in colour, no watery",
+     "image": null
+    },
+    {
+     "name": "Andhra Style wet masala",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "2oz ladle",
+     "quality": "Dark in red colour,Smells spicy, Not in fine paste",
+     "image": null
+    },
+    {
+     "name": "Chilli Cilantro sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "2oz ladle",
+     "quality": "Fresh, Creamy and slight in pinkish colour, spicy tangy taste",
+     "image": null
+    },
+    {
+     "name": "Laccha onion",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 day",
+     "utensil": "Each",
+     "quality": "Fresh, Thin 1/16\" round slices, no strong odor, proper cut size",
+     "image": null
+    },
+    {
+     "name": "Diced Paneer",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh, 3/4 \" dices, not in dry textrure, no rancid smell",
+     "image": null
+    },
+    {
+     "name": "Andhra chicken Chicken",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh, portion of 250 gms with indian spices, no rancid smell",
+     "image": null
+    },
+    {
+     "name": "Kadai Gravy",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "Portioned",
+     "quality": "Fresh, porion of 200 gms gravy in dark red colour,",
+     "image": null
+    },
+    {
+     "name": "7 Spice chicken skewer",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Skewered",
+     "quality": "Properly marinated with seven spice and curd marinated 1/1 \"chicken cube, no rancid smell",
+     "image": null
+    },
+    {
+     "name": "Harissa chicken skewer",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Skewered",
+     "quality": "Properly marinated with harissa paste 1/1 \"chicken cube, no rancid smell",
+     "image": null
+    },
+    {
+     "name": "Harissa paneer",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh, proper 1/1\" diced marinated with harissa paste",
+     "image": null
+    },
+    {
+     "name": "Paratha",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Fresh, Packed in sealed bag, not dry , not broken",
+     "image": null
+    },
+    {
+     "name": "Sriracha sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "7 Days",
+     "utensil": "Bottled",
+     "quality": "Bright in colour , no debris",
+     "image": null
+    },
+    {
+     "name": "Nizami gravy",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Portioned",
+     "quality": "Rich creamy texture, smooth and thick consistency, light golden colour, aromatic spices, balanced flavour, fresh aroma, no lumps and no oil separation.",
+     "image": null
+    },
+    {
+     "name": "Fresh creem",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Tbl",
+     "quality": "Pure white colour, smooth and creamy texture, rich consistency, fresh milky aroma, mild creamy taste, no lumps, and no sour smell.",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Plates & Smallwares",
+   "items": [
+    {
+     "name": "11\" Plates",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Nouveau Bowls",
+     "temp": "Room Temp/Chilled",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Oval Platters",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Coupe Bowls",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Quarter sheet pan",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks",
+     "image": null
+    },
+    {
+     "name": "Craft Rectangle",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Terramesa Bowls",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips",
+     "image": null
+    },
+    {
+     "name": "Nouveau Bowls",
+     "temp": "Room Temp/Chilled",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "Small Bowls",
+     "temp": "Room Temp/Chilled",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "36 oz or 1 liter Plastic Margarita Glass",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips",
+     "image": null
+    },
+    {
+     "name": "Ice cream Glasses",
+     "temp": "Chilled",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips",
+     "image": null
+    },
+    {
+     "name": "Shake Glasses",
+     "temp": "Chilled",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips",
+     "image": null
+    },
+    {
+     "name": "4oz or 120ml S/S Ramekins",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no cracks or chips",
+     "image": null
+    },
+    {
+     "name": "2oz or 60ml S/S Ramekins",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean , no cracks or chips",
+     "image": null
+    },
+    {
+     "name": "Bev Naps",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean and dry",
+     "image": null
+    },
+    {
+     "name": "Steak Knives",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no water spots",
+     "image": null
+    },
+    {
+     "name": "Forks",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no water spots",
+     "image": null
+    },
+    {
+     "name": "Dessert Spoons",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no water spots",
+     "image": null
+    },
+    {
+     "name": "Soup Spoons",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no water spots",
+     "image": null
+    },
+    {
+     "name": "Rock Star plate (not during Messi KidsPromotion)",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no water spots, no smell",
+     "image": null
+    },
+    {
+     "name": "B&B Plates",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    },
+    {
+     "name": "9\" Charcoal Dapple coupe",
+     "temp": "Room Temp",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, no marks or chips",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Miscellaneous",
+   "items": [
+    {
+     "name": "KDS",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "All",
+     "quality": "Should clean not sticky or dusty",
+     "image": null
+    },
+    {
+     "name": "Fryer Thermometer",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Sanitized and calibrated",
+     "image": null
+    },
+    {
+     "name": "Sanitation Bottles",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean and changed every 2 hours",
+     "image": null
+    },
+    {
+     "name": "Trash Cans/Recycling Bins",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean and lined",
+     "image": null
+    },
+    {
+     "name": "Cutting Gloves",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "As required",
+     "image": null
+    },
+    {
+     "name": "Safety Gloves",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "As required",
+     "image": null
+    },
+    {
+     "name": "Oven Thermometers",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean and in oven",
+     "image": null
+    },
+    {
+     "name": "Grill Surface Thermometers",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "As needed",
+     "quality": "Clean, do not leave on grill",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Line Area",
+   "items": [
+    {
+     "name": "Line Kitchen",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Staffed properly",
+     "image": null
+    },
+    {
+     "name": "Trash Cans/Sanitation Buckets/Recycling Bins",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Set up and in use",
+     "image": null
+    },
+    {
+     "name": "Service Recipes/Food Photos",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Visible and in use",
+     "image": null
+    },
+    {
+     "name": "Measuring Devices",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Visible and in use",
+     "image": null
+    },
+    {
+     "name": "Equipment",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Turned on and proper temperatures",
+     "image": null
+    },
+    {
+     "name": "Refrigeration",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "At proper temp with thermometers",
+     "image": null
+    },
+    {
+     "name": "Hot holding shelf",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "At proper temperature",
+     "image": null
+    },
+    {
+     "name": "Back up products",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "On line in line insert pans",
+     "image": null
+    },
+    {
+     "name": "All proteins",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "At proper temperature",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Prep Kitchen",
+   "items": [
+    {
+     "name": "Prep Kitchen",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Staffed properly",
+     "image": null
+    },
+    {
+     "name": "Trash Cans/Sanitation Buckets/Recycling Bins",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Set up and in use",
+     "image": null
+    },
+    {
+     "name": "Prep Recipes",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Visible and in use",
+     "image": null
+    },
+    {
+     "name": "Measuring Devices",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Visible and in use",
+     "image": null
+    },
+    {
+     "name": "One Day Prep Items",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "In production",
+     "image": null
+    },
+    {
+     "name": "Hot Sauces",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Heated up properly ( reheating temp should 180°F/82°C)",
+     "image": null
+    },
+    {
+     "name": "Portioning bags",
+     "temp": "",
+     "shelf_life": "",
+     "utensil": "",
+     "quality": "Visible and in use",
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "DESSERTS/SANDWICH",
+   "items": [
+    {
+     "name": "Chilli Cilantro Sauce",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "2 oz laddle",
+     "quality": "Light pink in color, bit spicy and cheesy in texture",
+     "image": null
+    },
+    {
+     "name": "Saute Fajita Veg",
+     "temp": "41°F/5° C",
+     "shelf_life": "1 Day",
+     "utensil": "Cup",
+     "quality": "Properly Cut and nicely sauteed",
+     "image": null
+    },
+    {
+     "name": "Mint Mayo",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 days",
+     "utensil": "2 oz laddle",
+     "quality": "Creamy and smoothy with Mint flavored",
+     "image": null
+    },
+    {
+     "name": "Sliced black olive",
+     "temp": "41°F/5° C",
+     "shelf_life": "4 Days",
+     "utensil": "TBL",
+     "quality": "Good and bright colored in braine",
+     "image": null
+    },
+    {
+     "name": "Bhuna Chicken",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Well cooked with indian spices and herbs, 250 gr",
+     "image": null
+    },
+    {
+     "name": "Bhuna Paneer",
+     "temp": "41°F/5° C",
+     "shelf_life": "3 Days",
+     "utensil": "Portioned",
+     "quality": "Well cooked with indian spices and herbs,250gr",
+     "image": null
+    },
+    {
+     "name": "Rumali Roti",
+     "temp": "41°F/5° C",
+     "shelf_life": "2 Days",
+     "utensil": "Each",
+     "quality": "Properly cooked and wrapped, not broken",
+     "image": null
+    }
+   ]
+  }
+ ]
+}
