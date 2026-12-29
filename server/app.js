@@ -184,8 +184,8 @@ export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, s
   };
   const isLocked = (check) => check && ['submitted', 'verified'].includes(check.status);
   // While a sheet is open it lists the current items; once submitted it shows what was recorded.
-  const sheetItems = async (station, check) => {
-    const rows = await db.all(
+  const sheetItems = async (station, check, q = db) => {
+    const rows = await q.all(
       `SELECT i.id, i.name, i.temp, i.shelf_life, i.utensil, i.quality, i.image, i.active,
               e.code, e.comment, e.photo, e.updated_at, u.name AS updated_by
          FROM items i
@@ -327,18 +327,20 @@ export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, s
 
   app.post('/api/checks/:date/:shift/:stationId/submit', auth, async (req, res) => {
     const s = await editable(req);
-    const [items, cfg] = await Promise.all([sheetItems(s.station, s.check), settings()]);
-    const missing = items.filter((i) => !i.code).length;
-    if (!items.length) fail(400, 'This station has no items');
-    if (missing === items.length) fail(400, 'Check at least one item first');
-    if (missing && cfg.require_all === '1') fail(400, `${missing} item${missing > 1 ? 's are' : ' is'} not checked yet`);
-    if (cfg.photo_on_flag === '1') {
-      const noPhoto = items.filter((i) => i.code && i.code !== 'OK' && !i.photo);
-      if (noPhoto.length) fail(400, `Add a photo for: ${noPhoto.slice(0, 3).map((i) => i.name).join(', ')}${noPhoto.length > 3 ? '…' : ''}`);
-    }
-    if (cfg.station_photo === '1' && !s.check.station_photo) fail(400, 'Add a photo of the station');
+    const cfg = await settings();
     const at = now();
+    // The rules are checked while the check's row is held, so nothing can change between the check and the submit.
     await whileOpen(s.check, async (t) => {
+      const [items, current] = await Promise.all([sheetItems(s.station, s.check, t), t.get('SELECT station_photo FROM checks WHERE id = ?', [s.check.id])]);
+      const missing = items.filter((i) => !i.code).length;
+      if (!items.length) fail(400, 'This station has no items');
+      if (missing === items.length) fail(400, 'Check at least one item first');
+      if (missing && cfg.require_all === '1') fail(400, `${missing} item${missing > 1 ? 's are' : ' is'} not checked yet`);
+      if (cfg.photo_on_flag === '1') {
+        const noPhoto = items.filter((i) => i.code && i.code !== 'OK' && !i.photo);
+        if (noPhoto.length) fail(400, `Add a photo for: ${noPhoto.slice(0, 3).map((i) => i.name).join(', ')}${noPhoto.length > 3 ? '…' : ''}`);
+      }
+      if (cfg.station_photo === '1' && !current.station_photo) fail(400, 'Add a photo of the station');
       // Keep unchecked items on the submitted sheet so the manager sees what was skipped.
       await t.run(
         `INSERT INTO entries (check_id, item_id, updated_at) SELECT ?::int, i.id, ?::timestamptz FROM items i
