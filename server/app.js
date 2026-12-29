@@ -633,12 +633,18 @@ export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, s
       return change(t, u, lastManager);
     });
 
+  const USERNAME_RE = /^[a-z0-9._-]{2,40}$/;
+  const cleanUsername = (v) => {
+    const username = text(v, 40, 'Username', true).toLowerCase();
+    if (!USERNAME_RE.test(username)) fail(400, 'Username: letters, numbers, dot, dash or underscore');
+    return username;
+  };
+
   app.get('/api/users', manager, async (req, res) => res.json((await db.all('SELECT * FROM users WHERE deleted_at IS NULL ORDER BY active DESC, role, lower(name), id')).map(publicUser)));
 
   app.post('/api/users', manager, async (req, res) => {
     const role = req.body.role === 'manager' ? 'manager' : 'staff';
-    const username = text(req.body.username, 40, 'Username', true).toLowerCase();
-    if (!/^[a-z0-9._-]{2,40}$/.test(username)) fail(400, 'Username: letters, numbers, dot, dash or underscore');
+    const username = cleanUsername(req.body.username);
     if (await db.get('SELECT 1 FROM users WHERE username = ?', [username])) fail(409, 'That username is taken');
     const { row } = await db.run('INSERT INTO users (username, name, role, pass_hash) VALUES (?,?,?,?) RETURNING id', [
       username, text(req.body.name, 60, 'Name', true), role, secretHash(req.body.secret, role),
@@ -647,15 +653,19 @@ export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, s
   });
 
   app.patch('/api/users/:id', manager, async (req, res) => {
-    await changeUser(req, async (t, u, lastManager) => {
+    const saved = await changeUser(req, async (t, u, lastManager) => {
       const name = req.body.name === undefined ? u.name : text(req.body.name, 60, 'Name', true);
+      // The username is what the person types to sign in; changing it does not sign them out.
+      const username = req.body.username === undefined ? u.username : cleanUsername(req.body.username);
+      if (username !== u.username && (await t.get('SELECT 1 FROM users WHERE username = ?', [username]))) fail(409, 'That username is taken');
       const active = req.body.active === undefined ? u.active : req.body.active ? 1 : 0;
       if (!active && (await lastManager())) fail(400, 'At least one manager must stay active');
       const hash = req.body.secret ? secretHash(req.body.secret, u.role) : u.pass_hash;
-      await t.run('UPDATE users SET name = ?, active = ?, pass_hash = ? WHERE id = ?', [name, active, hash, u.id]);
+      await t.run('UPDATE users SET name = ?, username = ?, active = ?, pass_hash = ? WHERE id = ?', [name, username, active, hash, u.id]);
       if (!active || req.body.secret) await t.run('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', [u.id, sha(cookieOf(req) || '')]);
+      return publicUser({ ...u, name, username, active });
     });
-    res.json({ ok: true });
+    res.json({ ok: true, user: saved });
   });
 
   // Removes a person for good. Someone with past checks keeps a hidden record so history still shows who did them;

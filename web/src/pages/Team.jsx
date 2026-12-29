@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { KeyRound, Plus, Trash2 } from 'lucide-react';
+import { KeyRound, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api.js';
 import { useSession } from '../App.jsx';
 import { Button, Field, LoadError, Pill, Segmented, Sheet, Loader, Toggle, cx, useLoad, useToast } from '../ui.jsx';
 
 export default function Team() {
-  const { user: me } = useSession();
+  const { user: me, setUser, reloadMeta } = useSession();
   const toast = useToast();
   const { data: users, error, loading, reload } = useLoad(() => api.get('/api/users'), []);
   const [adding, setAdding] = useState(false);
   const [resetting, setResetting] = useState(null);
   const [removing, setRemoving] = useState(null);
+  const [editing, setEditing] = useState(null);
 
   if (loading && !users) return <Loader />;
   if (error && !users) return <LoadError error={error} onRetry={reload} />;
@@ -47,6 +48,10 @@ export default function Team() {
               <p className="truncate text-sm text-stone-500">{u.username}</p>
             </div>
             <Pill tone={u.role === 'manager' ? 'good' : 'idle'}>{u.role === 'manager' ? 'Manager' : 'Staff'}</Pill>
+            <Button size="sm" variant="ghost" aria-label={`Edit ${u.name}`} onClick={() => setEditing(u)}>
+              <Pencil className="size-4" />
+              <span className="hidden sm:inline">Edit</span>
+            </Button>
             <Button size="sm" variant="ghost" onClick={() => setResetting(u)}>
               <KeyRound className="size-4" />
               <span className="hidden sm:inline">{u.role === 'manager' ? 'Password' : 'PIN'}</span>
@@ -63,6 +68,18 @@ export default function Team() {
       <p className="mt-3 px-1 text-sm text-stone-500">Switch a person off to stop them signing in for now, or remove them for good with the bin. Their past checks stay either way.</p>
 
       {adding && <AddPerson onClose={() => setAdding(false)} onSaved={async () => { setAdding(false); await reload(); toast('Person added'); }} />}
+      {editing && (
+        <EditPerson
+          user={editing}
+          onClose={() => setEditing(null)}
+          onSaved={async (saved) => {
+            setEditing(null);
+            if (saved.id === me.id) setUser(saved);
+            await Promise.all([reload(), reloadMeta()]);
+            toast('Saved');
+          }}
+        />
+      )}
       {removing && <RemovePerson user={removing} onClose={() => setRemoving(null)} onDone={async () => { setRemoving(null); await reload(); toast('Person removed'); }} />}
       {resetting && <ResetSecret user={resetting} onClose={() => setResetting(null)} onSaved={() => { setResetting(null); toast('Saved'); }} />}
     </div>
@@ -106,6 +123,45 @@ function AddPerson({ onClose, onSaved }) {
         <Field label="Full name" value={f.name} onChange={set('name')} maxLength={60} autoFocus />
         <Field label="Username" value={f.username} onChange={set('username')} autoCapitalize="none" autoCorrect="off" maxLength={40} hint="What they type to sign in, e.g. ravi" />
         <Field {...secretProps(f.role)} value={f.secret} onChange={set('secret')} autoComplete="off" />
+        <button type="submit" hidden />
+      </form>
+    </Sheet>
+  );
+}
+
+function EditPerson({ user, onClose, onSaved }) {
+  const toast = useToast();
+  const [f, setF] = useState({ name: user.name, username: user.username });
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setF((v) => ({ ...v, [k]: e.target.value }));
+  const changed = f.name.trim() !== user.name || f.username.trim().toLowerCase() !== user.username;
+  const save = async (e) => {
+    e?.preventDefault();
+    if (!changed) return onClose();
+    setBusy(true);
+    try {
+      const res = await api.patch(`/api/users/${user.id}`, f);
+      await onSaved(res.user);
+    } catch (err) {
+      toast(err.message, 'bad');
+      setBusy(false);
+    }
+  };
+  return (
+    <Sheet
+      open
+      onClose={onClose}
+      title={`Edit ${user.name}`}
+      footer={
+        <Button variant="primary" className="flex-1" busy={busy} disabled={!f.name.trim() || !f.username.trim() || !changed} onClick={save}>
+          Save
+        </Button>
+      }
+    >
+      <form onSubmit={save} className="space-y-4">
+        <Field label="Full name" value={f.name} onChange={set('name')} maxLength={60} autoFocus hint="Shown on checks and in History." />
+        <Field label="Username" value={f.username} onChange={set('username')} autoCapitalize="none" autoCorrect="off" maxLength={40} hint="What they type to sign in. Tell them if you change it." />
+        <button type="submit" hidden />
       </form>
     </Sheet>
   );

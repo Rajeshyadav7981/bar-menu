@@ -211,6 +211,16 @@ test('reordering, last-manager guard and login lockout', async () => {
   assert.equal((await mgr.call('PATCH', `/api/users/${me.id}`, { active: false })).status, 400);
   assert.equal((await mgr.call('DELETE', `/api/users/${me.id}`)).status, 400, 'cannot remove yourself');
 
+  // Renaming: the new username signs in, the old one does not, and a taken username is refused.
+  const pat = (await mgr.call('POST', '/api/users', { name: 'Pat', username: 'pat', role: 'staff', secret: '2468' })).body.id;
+  const renamed = await mgr.call('PATCH', `/api/users/${pat}`, { name: 'Patricia', username: 'Patricia.K' });
+  assert.deepEqual([renamed.body.user.name, renamed.body.user.username], ['Patricia', 'patricia.k']);
+  assert.equal((await client().call('POST', '/api/login', { username: 'patricia.k', secret: '2468' })).status, 200);
+  assert.equal((await client().call('POST', '/api/login', { username: 'pat', secret: '2468' })).status, 401);
+  assert.equal((await mgr.call('PATCH', `/api/users/${pat}`, { username: 'manager' })).status, 409);
+  assert.equal((await mgr.call('PATCH', `/api/users/${pat}`, { username: 'bad name!' })).status, 400);
+  assert.equal((await mgr.call('DELETE', `/api/users/${pat}`)).status, 200);
+
   // Removing: someone with no history disappears; someone with past checks is hidden but stays in history.
   const names = async () => (await mgr.call('GET', '/api/users')).body.map((u) => u.username);
   const fresh = (await mgr.call('POST', '/api/users', { name: 'Temp', username: 'temp1', role: 'staff', secret: '4321' })).body.id;

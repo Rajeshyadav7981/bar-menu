@@ -57,6 +57,7 @@ export default function App() {
     reloadMeta,
     isManager: session.user.role === 'manager',
     setSettings: (settings) => setSession((s) => ({ ...s, settings })),
+    setUser: (user) => setSession((s) => ({ ...s, user })),
     setToday: (today) => setSession((s) => (s.today.date === today.date ? s : { ...s, today })),
     logout: async () => {
       await api.post('/api/logout').catch(() => {});
