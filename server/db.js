@@ -28,6 +28,8 @@ const SCHEMA = `
     role text NOT NULL CHECK (role IN ('staff','manager')), pass_hash text NOT NULL,
     active integer NOT NULL DEFAULT 1
   );
+  -- A removed person who has past checks is kept (so history still shows their name) but marked here.
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
   CREATE TABLE IF NOT EXISTS sessions (
     token_hash text PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), expires_at bigint NOT NULL
   );

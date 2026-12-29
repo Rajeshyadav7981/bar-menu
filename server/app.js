@@ -621,7 +621,11 @@ export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, s
     return bcrypt.hashSync(s, 10);
   };
 
-  app.get('/api/users', manager, async (req, res) => res.json((await db.all('SELECT * FROM users ORDER BY active DESC, role, lower(name), id')).map(publicUser)));
+  const getUser = async (id) => (await db.get('SELECT * FROM users WHERE id = ? AND deleted_at IS NULL', [int(id)])) || fail(404, 'User not found');
+  const lastManager = async (u) =>
+    u.role === 'manager' && u.active && (await db.get("SELECT COUNT(*) AS n FROM users WHERE role = 'manager' AND active = 1")).n <= 1;
+
+  app.get('/api/users', manager, async (req, res) => res.json((await db.all('SELECT * FROM users WHERE deleted_at IS NULL ORDER BY active DESC, role, lower(name), id')).map(publicUser)));
 
   app.post('/api/users', manager, async (req, res) => {
     const role = req.body.role === 'manager' ? 'manager' : 'staff';
@@ -635,17 +639,34 @@ export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, s
   });
 
   app.patch('/api/users/:id', manager, async (req, res) => {
-    const u = (await db.get('SELECT * FROM users WHERE id = ?', [int(req.params.id)])) || fail(404, 'User not found');
+    const u = await getUser(req.params.id);
     const name = req.body.name === undefined ? u.name : text(req.body.name, 60, 'Name', true);
     const active = req.body.active === undefined ? u.active : req.body.active ? 1 : 0;
-    if (u.role === 'manager' && u.active && !active) {
-      const { n } = await db.get("SELECT COUNT(*) AS n FROM users WHERE role = 'manager' AND active = 1");
-      if (n <= 1) fail(400, 'At least one manager must stay active');
-    }
+    if (!active && (await lastManager(u))) fail(400, 'At least one manager must stay active');
     const hash = req.body.secret ? secretHash(req.body.secret, u.role) : u.pass_hash;
     await db.run('UPDATE users SET name = ?, active = ?, pass_hash = ? WHERE id = ?', [name, active, hash, u.id]);
     if (!active || req.body.secret) await db.run('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', [u.id, sha(cookieOf(req) || '')]);
     res.json({ ok: true });
+  });
+
+  // Removes a person for good. Someone with past checks keeps a hidden record so history still shows who did them;
+  // their login is wiped and the username becomes free again.
+  app.delete('/api/users/:id', manager, async (req, res) => {
+    const u = await getUser(req.params.id);
+    if (u.id === req.user.id) fail(400, 'You cannot remove yourself');
+    if (await lastManager(u)) fail(400, 'At least one manager must stay active');
+    const kept = await db.tx(async (t) => {
+      await t.run('DELETE FROM sessions WHERE user_id = ?', [u.id]);
+      const used = await t.get(
+        `SELECT 1 AS yes WHERE EXISTS (SELECT 1 FROM checks WHERE submitted_by = ? OR verified_by = ?)
+            OR EXISTS (SELECT 1 FROM entries WHERE updated_by = ?) OR EXISTS (SELECT 1 FROM activity WHERE user_id = ?)`,
+        [u.id, u.id, u.id, u.id]
+      );
+      if (used) await t.run("UPDATE users SET active = 0, pass_hash = '', username = ?, deleted_at = ? WHERE id = ?", [`removed-${u.id}`, now(), u.id]);
+      else await t.run('DELETE FROM users WHERE id = ?', [u.id]);
+      return !!used;
+    });
+    res.json({ ok: true, kept_history: kept });
   });
 
   app.put('/api/settings', manager, async (req, res) => {

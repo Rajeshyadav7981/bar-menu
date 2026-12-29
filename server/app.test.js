@@ -209,6 +209,19 @@ test('reordering, last-manager guard and login lockout', async () => {
 
   const me = (await mgr.call('GET', '/api/me')).body.user;
   assert.equal((await mgr.call('PATCH', `/api/users/${me.id}`, { active: false })).status, 400);
+  assert.equal((await mgr.call('DELETE', `/api/users/${me.id}`)).status, 400, 'cannot remove yourself');
+
+  // Removing: someone with no history disappears; someone with past checks is hidden but stays in history.
+  const names = async () => (await mgr.call('GET', '/api/users')).body.map((u) => u.username);
+  const fresh = (await mgr.call('POST', '/api/users', { name: 'Temp', username: 'temp1', role: 'staff', secret: '4321' })).body.id;
+  assert.deepEqual((await mgr.call('DELETE', `/api/users/${fresh}`)).body, { ok: true, kept_history: false });
+  const worked = (await mgr.call('GET', '/api/users')).body.find((u) => u.role === 'staff');
+  assert.ok(worked, 'an earlier test left a staff member with checks');
+  const gone = await mgr.call('DELETE', `/api/users/${worked.id}`);
+  assert.equal(gone.body.kept_history, true);
+  assert.ok(!(await names()).includes(worked.username) && !(await names()).includes('temp1'));
+  assert.equal((await client().call('POST', '/api/login', { username: worked.username, secret: '1234' })).status, 401);
+  assert.equal((await mgr.call('POST', '/api/users', { name: 'Again', username: worked.username, role: 'staff', secret: '9876' })).status, 200, 'username is free again');
 
   const x = client();
   for (let i = 0; i < 5; i++) await x.call('POST', '/api/login', { username: 'ravi', secret: '0000' });
