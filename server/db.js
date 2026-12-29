@@ -1,6 +1,5 @@
 import pg from 'pg';
 import bcrypt from 'bcryptjs';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -107,10 +106,11 @@ function connection() {
   const host = url ? new URL(url).hostname : process.env.PGHOST;
   if (!host) throw new Error('No database configured: set DATABASE_URL, or PGHOST, PGUSER, PGPASSWORD and PGDATABASE in .env');
   const local = ['localhost', '127.0.0.1', '::1'].includes(host);
-  // Hosted Postgres (Supabase) is reached over TLS and signs its certificate with its own CA. Put that CA file's
-  // path in DATABASE_CA_FILE to verify the server; without it the link is encrypted but the server is not verified.
+  // Hosted Postgres is reached over TLS and the server's certificate is always verified. Supabase signs its
+  // certificate with its own CA: put that CA file's path in DATABASE_CA_FILE. Skipping the check has to be asked
+  // for by name with DATABASE_TLS_INSECURE=1; the link is then encrypted but the server is not verified.
   const ca = process.env.DATABASE_CA_FILE;
-  const ssl = local ? false : ca ? { ca: fs.readFileSync(ca, 'utf8') } : { rejectUnauthorized: false };
+  const ssl = local ? false : ca ? { ca: fs.readFileSync(ca, 'utf8') } : { rejectUnauthorized: process.env.DATABASE_TLS_INSECURE !== '1' };
   return { ...(url ? { connectionString: url } : {}), ssl };
 }
 
@@ -174,11 +174,10 @@ async function seedDb(db) {
     });
   }
   if (!(await db.get('SELECT 1 FROM users LIMIT 1'))) {
-    const generated = !process.env.ADMIN_PASSWORD;
-    const password = process.env.ADMIN_PASSWORD || crypto.randomBytes(6).toString('base64url');
+    // The first manager's password is chosen by whoever installs the app; it is never generated or printed.
+    const password = process.env.ADMIN_PASSWORD ?? '';
+    if (password.length < 8) throw new Error('Set ADMIN_PASSWORD (8 characters or more) for the first start: it becomes the manager login');
     await db.run("INSERT INTO users (username, name, role, pass_hash) VALUES ('manager', 'Manager', 'manager', ?)", [bcrypt.hashSync(password, 10)]);
-    if (generated) {
-      console.log(`\n  First run: created the manager login\n    username: manager\n    password: ${password}\n  Change it under Team after signing in.\n`);
-    }
+    console.log('First run: created the login "manager" with the password from ADMIN_PASSWORD. Change it under Team after signing in.');
   }
 }

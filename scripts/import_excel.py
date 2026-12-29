@@ -1,12 +1,12 @@
 """One-off: write the stations and items from the line-check workbook into server/seed/seed.json.
 (The pictures embedded in the workbook are only the header logo, so none are imported.)
-Usage: python3 scripts/import_excel.py "data/<workbook>.xlsx"
+Usage: python3 scripts/import_excel.py "data/<workbook>.xlsx" ["<sheet name>"]
 """
 import json, re, sys
 from pathlib import Path
 import openpyxl
 
-SHEET = "line check  hitech "
+SHEET = sys.argv[2] if len(sys.argv) > 2 else "line check  hitech "
 src = sys.argv[1]
 out = Path(__file__).resolve().parent.parent / "server" / "seed"
 out.mkdir(parents=True, exist_ok=True)

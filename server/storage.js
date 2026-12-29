@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
 
-const BUCKET = 'linecheck';
+const BUCKET = process.env.SUPABASE_BUCKET || 'linecheck';
 const TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 
 // Photos live in a private Supabase Storage bucket. Only this server holds the key, so every

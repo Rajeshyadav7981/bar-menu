@@ -11,7 +11,6 @@ import { openStorage } from './storage.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SESSION_DAYS = 30;
-const PM_STARTS_AT_HOUR = 15;
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -28,7 +27,8 @@ const now = () => new Date().toISOString();
 const int = (v) => (/^\d{1,9}$/.test(String(v ?? '')) ? Number(v) : -1);
 
 // The data is in Postgres (db.js) and the photos in Supabase Storage (storage.js); nothing is kept on this machine.
-export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix } = {}) {
+// `pmStartHour` is the hour of the day (0–23, in `timeZone`) at which the PM shift begins.
+export async function createApp({ timeZone = 'Asia/Kolkata', pmStartHour = 15, schema, photoPrefix } = {}) {
   const [db, photos] = await Promise.all([openDb({ schema }), openStorage({ prefix: photoPrefix })]);
   const app = express();
   app.set('trust proxy', 1);
@@ -46,7 +46,7 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
         .formatToParts(new Date())
         .map((p) => [p.type, p.value])
     );
-    return { date: `${parts.year}-${parts.month}-${parts.day}`, shift: Number(parts.hour) < PM_STARTS_AT_HOUR ? 'AM' : 'PM' };
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, shift: Number(parts.hour) < pmStartHour ? 'AM' : 'PM' };
   };
   const settings = async () => {
     const { tags_seeded, codes_seeded, ...rest } = Object.fromEntries((await db.all('SELECT key, value FROM settings')).map((r) => [r.key, r.value]));
@@ -112,12 +112,11 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
     const secret = String(req.body.secret ?? '');
     const a = attempts.get(username);
     if (a && a.until > Date.now()) fail(429, 'Too many wrong tries. Wait 5 minutes and try again.');
+    // Count this try before the database is asked, so guesses sent at the same moment cannot slip past the limit.
+    const count = (a && a.until === 0 ? a.count : 0) + 1;
+    attempts.set(username, count >= 5 ? { count: 0, until: Date.now() + 5 * 60_000 } : { count, until: 0 });
     const u = await db.get('SELECT * FROM users WHERE username = ? AND active = 1', [username]);
-    if (!u || !bcrypt.compareSync(secret, u.pass_hash)) {
-      const count = (a && a.until === 0 ? a.count : 0) + 1;
-      attempts.set(username, count >= 5 ? { count: 0, until: Date.now() + 5 * 60_000 } : { count, until: 0 });
-      fail(401, 'Wrong username or PIN');
-    }
+    if (!u || !bcrypt.compareSync(secret, u.pass_hash)) fail(401, 'Wrong username or PIN');
     attempts.delete(username);
     const token = crypto.randomBytes(32).toString('base64url');
     await db.run('DELETE FROM sessions WHERE expires_at < ?', [Date.now()]);
@@ -164,6 +163,24 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
       s.check = await findCheck(s.date, s.shift, s.station.id);
     }
     return s;
+  };
+  // Runs a change only while the check is still open, holding its row so a submit cannot slip in between.
+  const whileOpen = (check, change) =>
+    db.tx(async (t) => {
+      const row = await t.get('SELECT status FROM checks WHERE id = ? FOR UPDATE', [check.id]);
+      if (!row || !['draft', 'rejected'].includes(row.status)) fail(409, 'This station is already submitted');
+      return change(t);
+    });
+  // Stores an uploaded photo, then records it; the stored file is removed again if the check has closed meanwhile.
+  const addPhoto = async (req, check, record) => {
+    const photo = await saveImage(req);
+    try {
+      await whileOpen(check, (t) => record(t, photo));
+    } catch (err) {
+      removeImage(photo);
+      throw err;
+    }
+    return photo;
   };
   const isLocked = (check) => check && ['submitted', 'verified'].includes(check.status);
   // While a sheet is open it lists the current items; once submitted it shows what was recorded.
@@ -250,10 +267,13 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
     const item = await stationItem(s.station, req.params.itemId);
     const code = req.body.code == null ? null : String(req.body.code);
     if (code !== null && !(await db.get('SELECT 1 FROM codes WHERE code = ? AND active = 1', [code]))) fail(400, 'Unknown code');
-    await db.run(
-      `INSERT INTO entries (check_id, item_id, code, comment, updated_by, updated_at) VALUES (?,?,?,?,?,?)
-       ON CONFLICT (check_id, item_id) DO UPDATE SET code = EXCLUDED.code, comment = EXCLUDED.comment, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`,
-      [s.check.id, item.id, code, text(req.body.comment, 500, 'Comment'), req.user.id, now()]
+    const comment = text(req.body.comment, 500, 'Comment');
+    await whileOpen(s.check, (t) =>
+      t.run(
+        `INSERT INTO entries (check_id, item_id, code, comment, updated_by, updated_at) VALUES (?,?,?,?,?,?)
+         ON CONFLICT (check_id, item_id) DO UPDATE SET code = EXCLUDED.code, comment = EXCLUDED.comment, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`,
+        [s.check.id, item.id, code, comment, req.user.id, now()]
+      )
     );
     res.json({ ok: true });
   });
@@ -262,11 +282,12 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
     const s = await editable(req);
     const item = await stationItem(s.station, req.params.itemId);
     const old = await db.get('SELECT photo FROM entries WHERE check_id = ? AND item_id = ?', [s.check.id, item.id]);
-    const photo = await saveImage(req);
-    await db.run(
-      `INSERT INTO entries (check_id, item_id, photo, updated_by, updated_at) VALUES (?,?,?,?,?)
-       ON CONFLICT (check_id, item_id) DO UPDATE SET photo = EXCLUDED.photo, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`,
-      [s.check.id, item.id, photo, req.user.id, now()]
+    const photo = await addPhoto(req, s.check, (t, name) =>
+      t.run(
+        `INSERT INTO entries (check_id, item_id, photo, updated_by, updated_at) VALUES (?,?,?,?,?)
+         ON CONFLICT (check_id, item_id) DO UPDATE SET photo = EXCLUDED.photo, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`,
+        [s.check.id, item.id, name, req.user.id, now()]
+      )
     );
     removeImage(old?.photo);
     res.json({ photo });
@@ -276,7 +297,7 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
     const s = await editable(req);
     const key = [s.check.id, int(req.params.itemId)];
     const old = await db.get('SELECT photo FROM entries WHERE check_id = ? AND item_id = ?', key);
-    await db.run('UPDATE entries SET photo = NULL WHERE check_id = ? AND item_id = ?', key);
+    await whileOpen(s.check, (t) => t.run('UPDATE entries SET photo = NULL WHERE check_id = ? AND item_id = ?', key));
     removeImage(old?.photo);
     res.json({ ok: true });
   });
@@ -284,21 +305,22 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
   // Marks every item that has no result yet as OK, keeping any comment or photo already on it.
   app.post('/api/checks/:date/:shift/:stationId/ok-rest', auth, async (req, res) => {
     const s = await editable(req);
-    await db.run(
-      `INSERT INTO entries (check_id, item_id, code, updated_by, updated_at)
-       SELECT ?::int, i.id, 'OK', ?::int, ?::timestamptz
-         FROM items i LEFT JOIN entries e ON e.item_id = i.id AND e.check_id = ?
-        WHERE i.station_id = ? AND i.active = 1 AND e.code IS NULL
-       ON CONFLICT (check_id, item_id) DO UPDATE SET code = 'OK', updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`,
-      [s.check.id, req.user.id, now(), s.check.id, s.station.id]
+    await whileOpen(s.check, (t) =>
+      t.run(
+        `INSERT INTO entries (check_id, item_id, code, updated_by, updated_at)
+         SELECT ?::int, i.id, 'OK', ?::int, ?::timestamptz
+           FROM items i LEFT JOIN entries e ON e.item_id = i.id AND e.check_id = ?
+          WHERE i.station_id = ? AND i.active = 1 AND e.code IS NULL
+         ON CONFLICT (check_id, item_id) DO UPDATE SET code = 'OK', updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`,
+        [s.check.id, req.user.id, now(), s.check.id, s.station.id]
+      )
     );
     res.json(await sheet(s));
   });
 
   app.post('/api/checks/:date/:shift/:stationId/station-photo', auth, upload, async (req, res) => {
     const s = await editable(req);
-    const photo = await saveImage(req);
-    await db.run('UPDATE checks SET station_photo = ? WHERE id = ?', [photo, s.check.id]);
+    const photo = await addPhoto(req, s.check, (t, name) => t.run('UPDATE checks SET station_photo = ? WHERE id = ?', [name, s.check.id]));
     removeImage(s.check.station_photo);
     res.json({ photo });
   });
@@ -316,7 +338,7 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
     }
     if (cfg.station_photo === '1' && !s.check.station_photo) fail(400, 'Add a photo of the station');
     const at = now();
-    await db.tx(async (t) => {
+    await whileOpen(s.check, async (t) => {
       // Keep unchecked items on the submitted sheet so the manager sees what was skipped.
       await t.run(
         `INSERT INTO entries (check_id, item_id, updated_at) SELECT ?::int, i.id, ?::timestamptz FROM items i
@@ -340,13 +362,15 @@ export async function createApp({ timeZone = 'Asia/Kolkata', schema, photoPrefix
       if (action === 'reject' && !note) fail(400, 'Write a short note so the team knows what to fix');
       const status = action === 'verify' ? 'verified' : 'rejected';
       await db.tx(async (t) => {
-        await t.run('UPDATE checks SET status = ?, verified_by = ?, verified_at = ?, manager_note = ? WHERE id = ?', [status, req.user.id, now(), note, check.id]);
+        const done = await t.run("UPDATE checks SET status = ?, verified_by = ?, verified_at = ?, manager_note = ? WHERE id = ? AND status = 'submitted'", [status, req.user.id, now(), note, check.id]);
+        if (!done.changes) fail(409, 'This check is not waiting for review');
         await logEvent(t, check.id, status, req.user.id, note);
       });
     } else if (action === 'reopen') {
       if (check.status !== 'verified') fail(409, 'Only a verified check can be reopened');
       await db.tx(async (t) => {
-        await t.run("UPDATE checks SET status = 'submitted', verified_by = NULL, verified_at = NULL WHERE id = ?", [check.id]);
+        const done = await t.run("UPDATE checks SET status = 'submitted', verified_by = NULL, verified_at = NULL WHERE id = ? AND status = 'verified'", [check.id]);
+        if (!done.changes) fail(409, 'Only a verified check can be reopened');
         await logEvent(t, check.id, 'reopened', req.user.id);
       });
     } else fail(400, 'Unknown action');

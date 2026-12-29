@@ -24,8 +24,8 @@ npm start            # http://localhost:3000
 The tables are created on the first start. They have row level security switched on with no
 policies, so only this server can read them; Supabase's public API keys get nothing.
 
-The first start prints a `manager` login with a generated password (or set `ADMIN_PASSWORD`
-before the first start). Sign in, then add staff under **Team** — staff use a 4–8 digit PIN.
+On the first start against an empty database, set `ADMIN_PASSWORD` (8 characters or more): it
+becomes the password of the `manager` login. Sign in, then add staff under **Team** — staff use a 4–8 digit PIN.
 
 For development, `npm run dev` runs the API on :3000 and the web app with hot reload on :5173.
 `npm test` runs the API tests against the same database, inside a throwaway schema that is
@@ -37,10 +37,13 @@ dropped afterwards.
 |---|---|---|
 | `PORT` | `3000` | Port to listen on |
 | `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | — | The Postgres database (or one `DATABASE_URL`) |
-| `DATABASE_CA_FILE` | — | Path to the database's CA certificate, to verify the server |
+| `DATABASE_CA_FILE` | — | Path to the database's CA certificate (Supabase: Database settings → SSL), used to verify the server |
+| `DATABASE_TLS_INSECURE` | — | Set to `1` to skip that verification. The link stays encrypted, but avoid this in production |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | — | Supabase project and its secret key, for the private `linecheck` photo bucket |
-| `ADMIN_PASSWORD` | generated | Password for the first `manager` login (first start only) |
+| `ADMIN_PASSWORD` | — | Password for the first `manager` login. Required on the first start only |
 | `TZ_NAME` | `Asia/Kolkata` | Time zone that decides "today" and AM/PM |
+| `PM_START_HOUR` | `15` | Hour of the day at which the PM shift starts |
+| `SUPABASE_BUCKET` | `linecheck` | Name of the private photo bucket |
 
 ## Deploy
 
