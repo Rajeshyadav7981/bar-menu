@@ -36,6 +36,7 @@ dropped afterwards.
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` | `3000` | Port to listen on |
+| `HOST` | all addresses | Address to listen on. Use `127.0.0.1` behind nginx |
 | `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | — | The Postgres database (or one `DATABASE_URL`) |
 | `DATABASE_CA_FILE` | — | Path to the database's CA certificate (Supabase: Database settings → SSL), used to verify the server |
 | `DATABASE_TLS_INSECURE` | — | Set to `1` to skip that verification. The link stays encrypted, but avoid this in production |
